@@ -1,4 +1,4 @@
-package cmdutil
+package tools
 
 import (
 	"bytes"

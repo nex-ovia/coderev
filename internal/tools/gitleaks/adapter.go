@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/srivastava-ami/coderev/internal/adapters/cmdutil"
+	"github.com/srivastava-ami/coderev/internal/tools"
 	"github.com/srivastava-ami/coderev/internal/analysis"
 )
 
@@ -23,7 +23,7 @@ func New(binary string) *Adapter {
 
 func (a *Adapter) Name() string { return "gitleaks" }
 
-func (a *Adapter) IsAvailable() bool { return cmdutil.BinaryAvailable(a.binary) }
+func (a *Adapter) IsAvailable() bool { return tools.BinaryAvailable(a.binary) }
 
 func (a *Adapter) Capabilities() []string {
 	return []string{"security.secrets"}
@@ -56,7 +56,7 @@ func (a *Adapter) execGitleaks(ctx context.Context, req analysis.RunRequest) ([]
 
 	args := []string{"detect", "--source", req.Target, "--report-format", "json", "--report-path", f.Name(), "--no-git", "--exit-code", "0"}
 	args = append(args, req.ExtraArgs...)
-	if _, err := cmdutil.RunTool(ctx, a.binary, "gitleaks", args); err != nil {
+	if _, err := tools.RunTool(ctx, a.binary, "gitleaks", args); err != nil {
 		return nil, err
 	}
 	return os.ReadFile(f.Name())
