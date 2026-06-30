@@ -8,7 +8,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/adapters/cmdutil"
+	"github.com/srivastava-ami/coderev/internal/tools"
 	"github.com/srivastava-ami/coderev/internal/analysis"
 )
 
@@ -44,7 +44,7 @@ func (a *Adapter) Capabilities() []string { return a.rules }
 
 func (a *Adapter) Run(ctx context.Context, req analysis.RunRequest) ([]analysis.Finding, error) {
 	args := substituteTarget(a.extraArgs, req.Target)
-	data, err := cmdutil.RunTool(ctx, a.binary, "script:"+a.name, args)
+	data, err := tools.RunTool(ctx, a.binary, "script:"+a.name, args)
 	if err != nil {
 		return nil, err
 	}

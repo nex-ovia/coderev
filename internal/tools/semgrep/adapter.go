@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/adapters/cmdutil"
+	"github.com/srivastava-ami/coderev/internal/tools"
 	"github.com/srivastava-ami/coderev/internal/analysis"
 )
 
@@ -27,7 +27,7 @@ func New(binary string) *Adapter {
 }
 
 func (a *Adapter) Name() string      { return "semgrep" }
-func (a *Adapter) IsAvailable() bool { return cmdutil.BinaryAvailable(a.binary) }
+func (a *Adapter) IsAvailable() bool { return tools.BinaryAvailable(a.binary) }
 func (a *Adapter) Capabilities() []string {
 	return []string{"security.pattern.*"}
 }
@@ -48,7 +48,7 @@ func (a *Adapter) execSemgrep(ctx context.Context, req analysis.RunRequest) ([]b
 	defer os.RemoveAll(rulesDir)
 	args := []string{"--config", rulesDir, "--json", "--quiet", "--no-rewrite-rule-ids", req.Target}
 	args = append(args, req.ExtraArgs...)
-	return cmdutil.RunTool(ctx, a.binary, "semgrep", args)
+	return tools.RunTool(ctx, a.binary, "semgrep", args)
 }
 
 func extractRulesToTemp(rules embed.FS) (string, error) {

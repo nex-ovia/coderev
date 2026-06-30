@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/adapters/cmdutil"
+	"github.com/srivastava-ami/coderev/internal/tools"
 	"github.com/srivastava-ami/coderev/internal/analysis"
 )
 
@@ -23,7 +23,7 @@ func New(binary string) *Adapter {
 
 func (a *Adapter) Name() string { return "madge" }
 
-func (a *Adapter) IsAvailable() bool { return cmdutil.BinaryAvailable(a.binary) }
+func (a *Adapter) IsAvailable() bool { return tools.BinaryAvailable(a.binary) }
 
 func (a *Adapter) Capabilities() []string {
 	return []string{"file_structure.circular_deps", "nx_conventions.boundaries"}
@@ -40,7 +40,7 @@ func (a *Adapter) Run(ctx context.Context, req analysis.RunRequest) ([]analysis.
 func (a *Adapter) execMadge(ctx context.Context, req analysis.RunRequest) ([]byte, error) {
 	args := []string{"--circular", "--json", req.Target}
 	args = append(args, req.ExtraArgs...)
-	return cmdutil.RunTool(ctx, a.binary, "madge", args)
+	return tools.RunTool(ctx, a.binary, "madge", args)
 }
 
 func parseMadgeOutput(data []byte) ([]analysis.Finding, error) {
