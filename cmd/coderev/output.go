@@ -8,7 +8,7 @@ import (
 )
 
 func printStartup(target, stdFile string, ads []analysis.ToolAdapter) {
-	fmt.Printf("coderev™ %s — by Amit Srivastava · https://github.com/nex-ovia/coderev\n\n", version)
+	fmt.Printf("coderev %s — by Amit Srivastava · https://github.com/nex-ovia/coderev\n\n", version)
 	fmt.Printf("coderev · target: %s\n", target)
 	fmt.Printf("          standards: %s\n", stdFile)
 	fmt.Printf("          adapters: %s\n", adapterNames(ads))
