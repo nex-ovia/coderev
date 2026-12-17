@@ -1,8 +1,9 @@
 name: Auto-tag and release on merge
 
+# A push to main is the merge of a promotion PR (auto-merge.yml merges with a PAT,
+# so the push event fires). GitHub blocks pull_request_target on public repos by default.
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 permissions:
@@ -10,7 +11,6 @@ permissions:
 
 jobs:
   tag:
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     outputs:
       next_tag: ${{ steps.calc.outputs.next_tag }}
@@ -23,7 +23,8 @@ jobs:
       - name: Determine next version and tag
         id: calc
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          # The merge commit body carries the PR title.
+          PR_TITLE: ${{ github.event.head_commit.message }}
         run: |
           LATEST=$(git tag --list 'v*.*.*' --sort=-version:refname | head -1)
           if [[ -z "$LATEST" ]]; then LATEST="v0.0.0"; fi
