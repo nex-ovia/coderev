@@ -1,7 +1,7 @@
 class Coderev < Formula
   desc "Deterministic, polyglot code-standards enforcement — no server, no LLM"
   homepage "https://github.com/srivastava-ami/coderev"
-  license "LicenseRef-BusinessSourceLicense-1.1"
+  license "Apache-2.0"
   version "1.0.0"
 
   on_macos do

@@ -1,7 +1,7 @@
 # coderev
 
 [![CI](https://github.com/srivastava-ami/coderev/actions/workflows/code-quality.yml/badge.svg?branch=main)](https://github.com/srivastava-ami/coderev/actions/workflows/code-quality.yml)
-[![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **One command to scan your code, map it, and get an AI review.**
 
@@ -194,6 +194,6 @@ For AI review: read `.coderev/review.md` after running.
 
 ## License
 
-Business Source License 1.1 — free for non-commercial use. Converts to Apache 2.0 on 2030-06-23.
+Apache License 2.0. See [LICENSE](LICENSE). The coderev name and logo are covered by [TRADEMARK.md](TRADEMARK.md).
 
 Built by [Amit Srivastava](https://github.com/srivastava-ami). ⭐ [Star the repo](https://github.com/srivastava-ami/coderev) if it's useful.
