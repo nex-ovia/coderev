@@ -194,6 +194,6 @@ For AI review: read `.coderev/review.md` after running.
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE). The coderev name and logo are covered by [TRADEMARK.md](TRADEMARK.md).
+Apache License 2.0. See [LICENSE](LICENSE).
 
 Built by [Amit Srivastava](https://github.com/srivastava-ami). ⭐ [Star the repo](https://github.com/nex-ovia/coderev) if it's useful.
