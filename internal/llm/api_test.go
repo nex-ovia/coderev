@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 type testRequestBody struct {

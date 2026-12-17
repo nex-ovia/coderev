@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // walker_injection.go ports the destructuring-default form of coderev's owned

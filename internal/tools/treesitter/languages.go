@@ -11,7 +11,7 @@ import (
 	tstsx "github.com/smacker/go-tree-sitter/typescript/tsx"
 	tsts "github.com/smacker/go-tree-sitter/typescript/typescript"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // GrammarFor returns the tree-sitter grammar for a language, or nil if none is

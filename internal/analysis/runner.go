@@ -7,6 +7,7 @@ import (
 	"strings"
 	"sync"
 )
+
 type AdapterWarning struct {
 	Adapter string
 	Reason  string

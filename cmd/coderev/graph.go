@@ -7,8 +7,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/srivastava-ami/coderev/internal/config"
-	"github.com/srivastava-ami/coderev/internal/graph"
+	"github.com/nex-ovia/coderev/internal/config"
+	"github.com/nex-ovia/coderev/internal/graph"
 )
 
 // defaultGraphDir is where the native code graph is written when neither the

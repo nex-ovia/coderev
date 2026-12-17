@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // Performance anti-pattern detectors covering N+1 queries, memory allocation loops,
@@ -29,7 +29,7 @@ func (w *fileWalker) checkDatabaseNPlusOne(lines []string) {
 			w.emitFinding(analysis.Finding{
 				Rule: "performance.database_query_n_plus_one", Pillar: "performance",
 				Severity: analysis.SeverityMajor, Line: i + 1,
-				Message: "Database query inside loop — N+1 query pattern (one query per iteration)",
+				Message:     "Database query inside loop — N+1 query pattern (one query per iteration)",
 				Remediation: "Batch queries or use JOINs to fetch all records at once, reducing database round trips",
 			})
 		}

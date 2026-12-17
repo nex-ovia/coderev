@@ -6,15 +6,15 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/architecture"
-	"github.com/srivastava-ami/coderev/internal/baseline"
-	"github.com/srivastava-ami/coderev/internal/config"
-	"github.com/srivastava-ami/coderev/internal/output"
-	"github.com/srivastava-ami/coderev/internal/output/ghpr"
-	"github.com/srivastava-ami/coderev/internal/plugin"
-	"github.com/srivastava-ami/coderev/internal/quality"
-	"github.com/srivastava-ami/coderev/internal/report"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/architecture"
+	"github.com/nex-ovia/coderev/internal/baseline"
+	"github.com/nex-ovia/coderev/internal/config"
+	"github.com/nex-ovia/coderev/internal/output"
+	"github.com/nex-ovia/coderev/internal/output/ghpr"
+	"github.com/nex-ovia/coderev/internal/plugin"
+	"github.com/nex-ovia/coderev/internal/quality"
+	"github.com/nex-ovia/coderev/internal/report"
 )
 
 var gitDiff gitDiffService

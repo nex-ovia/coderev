@@ -44,17 +44,17 @@ type GraphAnalyzeConfig struct {
 }
 
 type AdaptersConfig struct {
-	TreeSitter  TreeSitterConfig   `toml:"treesitter"`
-	DepCve      DepCveConfig       `toml:"depcve"`
-	Secrets     NativeToolConfig   `toml:"secrets"`
-	Imports     NativeToolConfig   `toml:"imports"`
-	Semgrep     ExternalToolConfig `toml:"semgrep"`
-	Gitleaks    ExternalToolConfig `toml:"gitleaks"`
-	Madge       ExternalToolConfig `toml:"madge"`
-	NpmAudit    ExternalToolConfig `toml:"npmaudit"`
-	Coverage    CoverageConfig     `toml:"coverage"`
+	TreeSitter   TreeSitterConfig   `toml:"treesitter"`
+	DepCve       DepCveConfig       `toml:"depcve"`
+	Secrets      NativeToolConfig   `toml:"secrets"`
+	Imports      NativeToolConfig   `toml:"imports"`
+	Semgrep      ExternalToolConfig `toml:"semgrep"`
+	Gitleaks     ExternalToolConfig `toml:"gitleaks"`
+	Madge        ExternalToolConfig `toml:"madge"`
+	NpmAudit     ExternalToolConfig `toml:"npmaudit"`
+	Coverage     CoverageConfig     `toml:"coverage"`
 	GraphAnalyze GraphAnalyzeConfig `toml:"graphanalyze"`
-	Custom      []CustomToolConfig `toml:"custom"`
+	Custom       []CustomToolConfig `toml:"custom"`
 }
 
 type TreeSitterConfig struct {

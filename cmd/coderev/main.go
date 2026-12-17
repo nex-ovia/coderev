@@ -7,11 +7,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/config"
-	"github.com/srivastava-ami/coderev/internal/llm"
-	"github.com/srivastava-ami/coderev/internal/report"
-	"github.com/srivastava-ami/coderev/internal/toolmgr"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/config"
+	"github.com/nex-ovia/coderev/internal/llm"
+	"github.com/nex-ovia/coderev/internal/report"
+	"github.com/nex-ovia/coderev/internal/toolmgr"
 )
 
 // version is set at build time via -ldflags "-X main.version=<tag>".
@@ -164,10 +164,10 @@ func stdRun(s runSetup, result analysis.RunResult) error {
 }
 
 type reviewReq struct {
-	s       runSetup
-	result  analysis.RunResult
+	s        runSetup
+	result   analysis.RunResult
 	graphDir string
-	r       report.Report
+	r        report.Report
 }
 
 func processReview(req reviewReq) error {
@@ -204,6 +204,3 @@ func dispatchReview(req dispatchReq) error {
 	}
 	return nil
 }
-
-
-

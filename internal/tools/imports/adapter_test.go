@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // fileSpec is a tiny fixture file: a path relative to the target plus contents.

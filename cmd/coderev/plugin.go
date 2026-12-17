@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/srivastava-ami/coderev/internal/plugin"
+	"github.com/nex-ovia/coderev/internal/plugin"
 )
 
 const (

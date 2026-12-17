@@ -1,14 +1,14 @@
 # coderev
 
-[![CI](https://github.com/srivastava-ami/coderev/actions/workflows/code-quality.yml/badge.svg?branch=main)](https://github.com/srivastava-ami/coderev/actions/workflows/code-quality.yml)
-[![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)](LICENSE)
+[![CI](https://github.com/nex-ovia/coderev/actions/workflows/code-quality.yml/badge.svg?branch=main)](https://github.com/nex-ovia/coderev/actions/workflows/code-quality.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **One command to scan your code, map it, and get an AI review.**
 
 ## Install
 
 ```bash
-brew install srivastava-ami/tools/coderev
+brew install nex-ovia/tap/coderev
 ```
 
 No Python, no Node, no config file needed.
@@ -174,7 +174,7 @@ jobs:
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/src" \
             -e GH_TOKEN \
-            ghcr.io/srivastava-ami/coderev:latest \
+            ghcr.io/nex-ovia/coderev:latest \
             --diff "origin/${{ github.base_ref }}" \
             --annotate-pr \
             --gate /src/.coderev-gate.toml \
@@ -194,6 +194,6 @@ For AI review: read `.coderev/review.md` after running.
 
 ## License
 
-Business Source License 1.1 — free for non-commercial use. Converts to Apache 2.0 on 2030-06-23.
+Apache License 2.0. See [LICENSE](LICENSE). The coderev name and logo are covered by [TRADEMARK.md](TRADEMARK.md).
 
-Built by [Amit Srivastava](https://github.com/srivastava-ami). ⭐ [Star the repo](https://github.com/srivastava-ami/coderev) if it's useful.
+Built by [Amit Srivastava](https://github.com/srivastava-ami). ⭐ [Star the repo](https://github.com/nex-ovia/coderev) if it's useful.

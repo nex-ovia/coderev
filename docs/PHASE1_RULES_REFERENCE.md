@@ -237,7 +237,7 @@ rule = "go_conventions.goroutine_leak"
 
 ## Support & Feedback
 
-Found an issue or have a suggestion? Open an issue on [GitHub](https://github.com/srivastava-ami/coderev/issues).
+Found an issue or have a suggestion? Open an issue on [GitHub](https://github.com/nex-ovia/coderev/issues).
 
 ---
 

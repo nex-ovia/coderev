@@ -117,7 +117,10 @@ func buildHTMLPayload(g *Graph, pos map[string]Position) ([]byte, []byte) {
 // buildFilePayload aggregates function nodes into file-level nodes and edges.
 func buildFilePayload(g *Graph, pos map[string]Position) ([]byte, []byte) {
 	snodes, sedges := sortedGraph(g)
-	type fileMeta struct{ sumX, sumY float64; count, fnCount int }
+	type fileMeta struct {
+		sumX, sumY     float64
+		count, fnCount int
+	}
 	meta := map[string]*fileMeta{}
 	fnToFile := map[string]string{}
 	for _, n := range snodes {
@@ -127,7 +130,9 @@ func buildFilePayload(g *Graph, pos map[string]Position) ([]byte, []byte) {
 			m = &fileMeta{}
 			meta[n.SourceFile] = m
 		}
-		m.sumX += p.X; m.sumY += p.Y; m.count++
+		m.sumX += p.X
+		m.sumY += p.Y
+		m.count++
 		if n.Kind == KindFunction || n.Kind == KindType {
 			m.fnCount++
 		}

@@ -118,7 +118,7 @@ coderev is the only option that is **free with no limits, no server, no per-seat
 
 | Tool | Free tier | Paid starts at | Pricing model |
 |---|---|---|---|
-| **coderev** | ✅ Full, unlimited | — | Free (open source, BUSL 1.1) |
+| **coderev** | ✅ Full, unlimited | — | Free (open source, Apache-2.0) |
 | SonarQube | ✅ Community (limited) | $720/yr (Developer) | Per-LOC (self-host) / $32/mo (Cloud)¹ |
 | ESLint | ✅ Full | — | Free (MIT) |
 | Biome | ✅ Full | — | Free (MIT) |

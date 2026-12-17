@@ -3,7 +3,7 @@ package treesitter
 import (
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // goGuard returns (trimmed, skip=true) when the line is not Go or is a comment.
@@ -638,5 +638,3 @@ func (w *fileWalker) checkGoNilMethodCall(line string, lineNum int) {
 		}
 	}
 }
-
-

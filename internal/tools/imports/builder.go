@@ -3,7 +3,7 @@ package imports
 import (
 	"os"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // fileData is the lightweight per-file record kept by Builder after Add

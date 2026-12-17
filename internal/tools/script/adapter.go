@@ -8,8 +8,8 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/tools"
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/tools"
 )
 
 // Adapter is the extensibility hook: any external program that writes findings
@@ -19,10 +19,10 @@ import (
 // Protocol "ndjson": one JSON-encoded Finding per line.
 // Protocol "json":   a JSON array of Finding objects.
 type Adapter struct {
-	name     string
-	binary   string
-	protocol string
-	rules    []string
+	name      string
+	binary    string
+	protocol  string
+	rules     []string
 	extraArgs []string
 }
 

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/report"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/report"
 )
 
 // interCommentDelay paces inline-comment posts to stay under GitHub's inline

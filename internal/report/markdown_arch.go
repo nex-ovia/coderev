@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/architecture"
+	"github.com/nex-ovia/coderev/internal/architecture"
 )
 
 func writeArchSection(b *strings.Builder, r Report) {

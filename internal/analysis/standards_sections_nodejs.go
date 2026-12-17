@@ -5,18 +5,18 @@ package analysis
 // Phase 1 (7 of 14 rules): Async Patterns (4) + Performance (3)
 
 type NodeJSConventionsStd struct {
-	Severity              string                      `toml:"severity"`
-	AsyncPatterns         NodeJSAsyncPatternsStd      `toml:"async_patterns"`
-	Performance           NodeJSPerformanceStd        `toml:"performance"`
+	Severity      string                 `toml:"severity"`
+	AsyncPatterns NodeJSAsyncPatternsStd `toml:"async_patterns"`
+	Performance   NodeJSPerformanceStd   `toml:"performance"`
 }
 
 // ── Async Patterns (4 rules) ──────────────────────────────────────────────────
 
 type NodeJSAsyncPatternsStd struct {
-	CallbackHell                  CallbackHellStd                `toml:"callback_hell"`
-	PromiseSwallowing             PromiseSwallowingStd           `toml:"promise_swallowing"`
-	AsyncIteratorIncomplete       AsyncIteratorIncompleteStd     `toml:"async_iterator_incomplete"`
-	ConcurrentOperationsUnbounded ConcurrentOpsUnboundedStd      `toml:"concurrent_operations_unbounded"`
+	CallbackHell                  CallbackHellStd            `toml:"callback_hell"`
+	PromiseSwallowing             PromiseSwallowingStd       `toml:"promise_swallowing"`
+	AsyncIteratorIncomplete       AsyncIteratorIncompleteStd `toml:"async_iterator_incomplete"`
+	ConcurrentOperationsUnbounded ConcurrentOpsUnboundedStd  `toml:"concurrent_operations_unbounded"`
 }
 
 // CallbackHellStd detects deeply nested callback chains (>3 levels of .then())

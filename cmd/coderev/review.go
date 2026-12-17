@@ -12,10 +12,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/config"
-	"github.com/srivastava-ami/coderev/internal/github"
-	"github.com/srivastava-ami/coderev/internal/llm"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/config"
+	"github.com/nex-ovia/coderev/internal/github"
+	"github.com/nex-ovia/coderev/internal/llm"
 )
 
 const reviewFilePerms = 0o644

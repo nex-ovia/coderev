@@ -1,4 +1,4 @@
-module github.com/srivastava-ami/coderev
+module github.com/nex-ovia/coderev
 
 go 1.22
 

@@ -75,5 +75,5 @@ docker-run: docker-build
 
 ## docker-push — push image to GHCR (requires: docker login ghcr.io)
 docker-push: docker-build
-	docker tag coderev:local ghcr.io/srivastava-ami/coderev:latest
-	docker push ghcr.io/srivastava-ami/coderev:latest
+	docker tag coderev:local ghcr.io/nex-ovia/coderev:latest
+	docker push ghcr.io/nex-ovia/coderev:latest

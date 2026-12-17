@@ -14,8 +14,8 @@ type RunRequest struct {
 // tool. To replace a tool: implement this interface, register it, update
 // tool_config.toml — no other code changes required.
 type ToolAdapter interface {
-	Name()         string
-	IsAvailable()  bool
+	Name() string
+	IsAvailable() bool
 	Capabilities() []string
 	Run(ctx context.Context, req RunRequest) ([]Finding, error)
 }

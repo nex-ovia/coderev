@@ -32,7 +32,7 @@ We **encourage** public mentions and credit — that is the point of the project
 ## Attribution
 
 When crediting the project, please attribute it to **Amit Kumar Srivastava** and,
-where practical, link to <https://github.com/srivastava-ami/coderev>.
+where practical, link to <https://github.com/nex-ovia/coderev>.
 
 ## Status & contact
 

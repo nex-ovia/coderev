@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // checkTerraformConventions analyzes Terraform HCL files for IaC best practices.
@@ -488,12 +488,12 @@ func isValidTFResourceName(name string) bool {
 func isUnsafeDataSource(dataType string) bool {
 	// Data sources that require safety filters
 	unsafeTypes := map[string]bool{
-		"aws_ami":               true,
-		"aws_images":            true,
-		"aws_rds_database":      true,
-		"azurerm_storage_blob":  true,
-		"google_compute_image":  true,
-		"aws_ec2_instance":      true,
+		"aws_ami":              true,
+		"aws_images":           true,
+		"aws_rds_database":     true,
+		"azurerm_storage_blob": true,
+		"google_compute_image": true,
+		"aws_ec2_instance":     true,
 	}
 	return unsafeTypes[dataType]
 }

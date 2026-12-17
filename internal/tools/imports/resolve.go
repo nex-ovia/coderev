@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // tsExtensions are the candidate extensions tried (in order) when resolving a

@@ -10,9 +10,9 @@ import (
 func TestStreamSourceFiles(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]string{
-		"main.go":   "package main\nfunc main() {}\n",
-		"util.go":   "package util\nfunc Help() {}\n",
-		"app.ts":    "const x: number = 1;\n",
+		"main.go":     "package main\nfunc main() {}\n",
+		"util.go":     "package util\nfunc Help() {}\n",
+		"app.ts":      "const x: number = 1;\n",
 		"ignored.txt": "not a recognised source\n",
 	}
 	for name, content := range files {
@@ -64,11 +64,11 @@ func TestStreamSourceFiles(t *testing.T) {
 func TestListSourceFiles(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]string{
-		"main.go":      "package main\nfunc main() {}\n",
-		"util.go":      "package util\nfunc Help() {}\n",
-		"app.ts":       "const x: number = 1;\n",
-		"ignored.txt":  "not a recognised source\n",
-		"sub/main.go":  "package sub\n",
+		"main.go":       "package main\nfunc main() {}\n",
+		"util.go":       "package util\nfunc Help() {}\n",
+		"app.ts":        "const x: number = 1;\n",
+		"ignored.txt":   "not a recognised source\n",
+		"sub/main.go":   "package sub\n",
 		"sub/helper.rs": "fn helper() {}\n",
 	}
 	for name, content := range files {

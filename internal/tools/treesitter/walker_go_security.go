@@ -3,7 +3,7 @@ package treesitter
 import (
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // checkGoSQLStringConcat flags SQL queries built with fmt.Sprintf or string concatenation.

@@ -3,7 +3,7 @@ package quality
 import (
 	"fmt"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 type GateResult struct {

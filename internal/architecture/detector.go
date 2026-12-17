@@ -7,21 +7,21 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // Summary is the architecture overview fed to the HTML report.
 type Summary struct {
-	Source      string // "doc" | "synthesised"
-	DocFile     string // path to the primary arch doc if found
-	Text        string // human-readable summary
-	ArchDocHTML string // primary doc pre-rendered as HTML (non-empty when Source=="doc")
+	Source       string        // "doc" | "synthesised"
+	DocFile      string        // path to the primary arch doc if found
+	Text         string        // human-readable summary
+	ArchDocHTML  string        // primary doc pre-rendered as HTML (non-empty when Source=="doc")
 	ArchDocFiles []ArchDocFile // all discovered .md files rendered to HTML
-	ProjectName string
-	Nodes       []Node
-	Edges       []Edge
-	Packages    []PackageInfo // Go package-level structure (populated for Go repos)
-	Flows       []Flow        // use-case flows traced from graph call edges (populated from graph.json)
+	ProjectName  string
+	Nodes        []Node
+	Edges        []Edge
+	Packages     []PackageInfo // Go package-level structure (populated for Go repos)
+	Flows        []Flow        // use-case flows traced from graph call edges (populated from graph.json)
 }
 
 type ArchDocFile struct {
@@ -255,4 +255,3 @@ func summariseFromSources(target, graphJSONPath string) Summary {
 	}
 	return synthesiseFromDirs(target)
 }
-
