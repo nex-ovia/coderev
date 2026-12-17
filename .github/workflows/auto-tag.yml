@@ -174,7 +174,7 @@ jobs:
 
       - name: Push formula to nex-ovia/homebrew-tap
         env:
-          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+          TAP_TOKEN:      ${{ secrets.TAP_TOKEN }}
           VERSION:        ${{ steps.sha.outputs.version }}
           DARWIN_ARM64:   ${{ steps.sha.outputs.darwin_arm64 }}
           DARWIN_AMD64:   ${{ steps.sha.outputs.darwin_amd64 }}
@@ -189,12 +189,7 @@ jobs:
             -e "s/SHA256_LINUX_ARM64/${LINUX_ARM64}/g"  \
             -e "s/SHA256_LINUX_AMD64/${LINUX_AMD64}/g"  \
             Formula/coderev.rb
-          mkdir -p ~/.ssh
-          echo "$TAP_DEPLOY_KEY" > ~/.ssh/tap_key
-          chmod 600 ~/.ssh/tap_key
-          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
-          export GIT_SSH_COMMAND="ssh -i ~/.ssh/tap_key -o StrictHostKeyChecking=yes"
-          git clone git@github.com:nex-ovia/homebrew-tap.git tap
+          git clone "https://x-access-token:${TAP_TOKEN}@github.com/nex-ovia/homebrew-tap.git" tap
           cp Formula/coderev.rb tap/Formula/coderev.rb
           cd tap
           git config user.name  "github-actions[bot]"
