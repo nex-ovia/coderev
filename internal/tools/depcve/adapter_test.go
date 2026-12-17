@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 func writeJSONFile(t *testing.T, path string, v interface{}) {

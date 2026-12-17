@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 const dupWindowSize = 25 // token sequence length — ~6-10 lines of typical code

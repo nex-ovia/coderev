@@ -172,7 +172,7 @@ jobs:
             --title "coderev $TAG" \
             --generate-notes
 
-      - name: Push formula to homebrew-tools tap
+      - name: Push formula to nex-ovia/homebrew-tap
         env:
           TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
           VERSION:        ${{ steps.sha.outputs.version }}
@@ -194,7 +194,7 @@ jobs:
           chmod 600 ~/.ssh/tap_key
           ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/tap_key -o StrictHostKeyChecking=yes"
-          git clone git@github.com:srivastava-ami/homebrew-tools.git tap
+          git clone git@github.com:nex-ovia/homebrew-tap.git tap
           cp Formula/coderev.rb tap/Formula/coderev.rb
           cd tap
           git config user.name  "github-actions[bot]"

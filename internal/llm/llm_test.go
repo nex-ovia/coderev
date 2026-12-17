@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 func TestNew_OAuth(t *testing.T) {

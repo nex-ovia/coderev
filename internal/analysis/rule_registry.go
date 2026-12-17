@@ -27,7 +27,7 @@ var RuleRegistry = map[string]RuleMeta{
 	"file_structure.circular_deps": {Tags: []string{"cwe:1120"}, Standards: []string{"CWE-1120"}},
 
 	// type_safety
-	"type_safety.no_any":               {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
+	"type_safety.no_any":                {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
 	"type_safety.no_non_null_assertion": {Tags: []string{"cwe:476"}, Standards: []string{"CWE-476"}},
 	"type_safety.no_force_cast":         {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
 
@@ -50,9 +50,9 @@ var RuleRegistry = map[string]RuleMeta{
 	"documentation.missing_comment":       {},
 
 	// security (built-in pattern checks)
-	"security.no_eval":              {Tags: []string{"owasp:A03:2021", "cwe:95"}, Standards: []string{"OWASP-2021-A03", "CWE-95"}},
-	"security.no_inner_html":        {Tags: []string{"owasp:A03:2021", "cwe:79"}, Standards: []string{"OWASP-2021-A03", "CWE-79"}},
-	"security.no_weak_crypto":       {Tags: []string{"owasp:A02:2021", "cwe:327"}, Standards: []string{"OWASP-2021-A02", "CWE-327"}},
+	"security.no_eval":                {Tags: []string{"owasp:A03:2021", "cwe:95"}, Standards: []string{"OWASP-2021-A03", "CWE-95"}},
+	"security.no_inner_html":          {Tags: []string{"owasp:A03:2021", "cwe:79"}, Standards: []string{"OWASP-2021-A03", "CWE-79"}},
+	"security.no_weak_crypto":         {Tags: []string{"owasp:A02:2021", "cwe:327"}, Standards: []string{"OWASP-2021-A02", "CWE-327"}},
 	"security.no_prototype_pollution": {Tags: []string{"owasp:A08:2021", "cwe:1321"}, Standards: []string{"OWASP-2021-A08", "CWE-1321"}},
 	// secret_fallback_literal is fully native: dot/bracket forms in
 	// walker_security_fallback.go, destructuring-default form in walker_injection.go.
@@ -80,30 +80,30 @@ var RuleRegistry = map[string]RuleMeta{
 	"rust.no_dbg_macro":  {},
 
 	// rust_conventions (Phase 1: 15 enterprise-grade rules)
-	"rust_conventions.unsafe_block_justification": {Tags: []string{"cwe:119"}, Standards: []string{"CWE-119"}},
-	"rust_conventions.panic_in_library":           {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
-	"rust_conventions.unwrap_in_library":          {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
-	"rust_conventions.unbounded_lifetime":         {Tags: []string{"cwe:682"}, Standards: []string{"CWE-682"}},
-	"rust_conventions.mutable_static":             {Tags: []string{"cwe:366"}, Standards: []string{"CWE-366"}},
-	"rust_conventions.error_propagation":          {Tags: []string{"cwe:707"}, Standards: []string{"CWE-707"}},
-	"rust_conventions.result_discard":             {Tags: []string{"cwe:391"}, Standards: []string{"CWE-391"}},
-	"rust_conventions.panic_hook_missing":         {Tags: []string{"cwe:248"}, Standards: []string{"CWE-248"}},
-	"rust_conventions.custom_error_impl":          {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
-	"rust_conventions.clone_heavy":                {Tags: []string{"cwe:398"}, Standards: []string{"CWE-398"}},
-	"rust_conventions.expensive_operation_loop":   {Tags: []string{"cwe:1121"}, Standards: []string{"CWE-1121"}},
-	"rust_conventions.iter_collect_chain":         {Tags: []string{"cwe:1121"}, Standards: []string{"CWE-1121"}},
-	"rust_conventions.async_cancel_safety":        {Tags: []string{"cwe:248"}, Standards: []string{"CWE-248"}},
+	"rust_conventions.unsafe_block_justification":  {Tags: []string{"cwe:119"}, Standards: []string{"CWE-119"}},
+	"rust_conventions.panic_in_library":            {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
+	"rust_conventions.unwrap_in_library":           {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
+	"rust_conventions.unbounded_lifetime":          {Tags: []string{"cwe:682"}, Standards: []string{"CWE-682"}},
+	"rust_conventions.mutable_static":              {Tags: []string{"cwe:366"}, Standards: []string{"CWE-366"}},
+	"rust_conventions.error_propagation":           {Tags: []string{"cwe:707"}, Standards: []string{"CWE-707"}},
+	"rust_conventions.result_discard":              {Tags: []string{"cwe:391"}, Standards: []string{"CWE-391"}},
+	"rust_conventions.panic_hook_missing":          {Tags: []string{"cwe:248"}, Standards: []string{"CWE-248"}},
+	"rust_conventions.custom_error_impl":           {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
+	"rust_conventions.clone_heavy":                 {Tags: []string{"cwe:398"}, Standards: []string{"CWE-398"}},
+	"rust_conventions.expensive_operation_loop":    {Tags: []string{"cwe:1121"}, Standards: []string{"CWE-1121"}},
+	"rust_conventions.iter_collect_chain":          {Tags: []string{"cwe:1121"}, Standards: []string{"CWE-1121"}},
+	"rust_conventions.async_cancel_safety":         {Tags: []string{"cwe:248"}, Standards: []string{"CWE-248"}},
 	"rust_conventions.borrowed_reference_lifetime": {Tags: []string{"cwe:562"}, Standards: []string{"CWE-562"}},
 	"rust_conventions.mutable_borrow_scope":        {Tags: []string{"cwe:416"}, Standards: []string{"CWE-416"}},
 
 	// go_conventions
-	"go.fmt_print":               {Tags: []string{"owasp:A09:2021"}, Standards: []string{"OWASP-2021-A09"}},
-	"go.panic_in_lib":            {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
-	"go.sql_string_concat":       {Tags: []string{"owasp:A03:2021", "cwe:89"}, Standards: []string{"OWASP-2021-A03", "CWE-89"}},
-	"go.context_todo":            {},
-	"go.defer_in_loop":           {Tags: []string{"cwe:772"}, Standards: []string{"CWE-772"}},
-	"go.fmt_errorf_no_format":    {Tags: []string{"cwe:134"}, Standards: []string{"CWE-134"}},
-	"go.io_copy_no_limit":        {Tags: []string{"cwe:400"}, Standards: []string{"CWE-400"}},
+	"go.fmt_print":            {Tags: []string{"owasp:A09:2021"}, Standards: []string{"OWASP-2021-A09"}},
+	"go.panic_in_lib":         {Tags: []string{"cwe:703"}, Standards: []string{"CWE-703"}},
+	"go.sql_string_concat":    {Tags: []string{"owasp:A03:2021", "cwe:89"}, Standards: []string{"OWASP-2021-A03", "CWE-89"}},
+	"go.context_todo":         {},
+	"go.defer_in_loop":        {Tags: []string{"cwe:772"}, Standards: []string{"CWE-772"}},
+	"go.fmt_errorf_no_format": {Tags: []string{"cwe:134"}, Standards: []string{"CWE-134"}},
+	"go.io_copy_no_limit":     {Tags: []string{"cwe:400"}, Standards: []string{"CWE-400"}},
 
 	// python_conventions (legacy)
 	"python.fmt_print":           {},
@@ -116,11 +116,11 @@ var RuleRegistry = map[string]RuleMeta{
 
 	// python_conventions (18 new enterprise-grade rules)
 	// Type safety (5 rules)
-	"python_conventions.type_hints_missing":  {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
-	"python_conventions.none_coercion":       {Tags: []string{"cwe:476"}, Standards: []string{"CWE-476"}},
-	"python_conventions.dynamic_attribute":   {Tags: []string{"cwe:476"}, Standards: []string{"CWE-476"}},
-	"python_conventions.type_inconsistency":  {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
-	"python_conventions.duck_typing_unsafe":  {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
+	"python_conventions.type_hints_missing": {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
+	"python_conventions.none_coercion":      {Tags: []string{"cwe:476"}, Standards: []string{"CWE-476"}},
+	"python_conventions.dynamic_attribute":  {Tags: []string{"cwe:476"}, Standards: []string{"CWE-476"}},
+	"python_conventions.type_inconsistency": {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
+	"python_conventions.duck_typing_unsafe": {Tags: []string{"cwe:704"}, Standards: []string{"CWE-704"}},
 	// Async/concurrency (4 rules)
 	"python_conventions.unclosed_async_resource": {Tags: []string{"cwe:772", "cwe:400"}, Standards: []string{"CWE-772", "CWE-400"}},
 	"python_conventions.async_deadlock":          {Tags: []string{"cwe:833"}, Standards: []string{"CWE-833"}},
@@ -136,8 +136,8 @@ var RuleRegistry = map[string]RuleMeta{
 	"python_conventions.import_order":    {Tags: []string{"cwe:1120"}, Standards: []string{"CWE-1120"}},
 	"python_conventions.unused_import":   {Tags: []string{"cwe:1104"}, Standards: []string{"CWE-1104"}},
 	// Memory & resource management (2 rules)
-	"python_conventions.resource_leak":     {Tags: []string{"cwe:772", "cwe:775"}, Standards: []string{"CWE-772", "CWE-775"}},
-	"python_conventions.unbounded_growth":  {Tags: []string{"cwe:400", "cwe:401"}, Standards: []string{"CWE-400", "CWE-401"}},
+	"python_conventions.resource_leak":    {Tags: []string{"cwe:772", "cwe:775"}, Standards: []string{"CWE-772", "CWE-775"}},
+	"python_conventions.unbounded_growth": {Tags: []string{"cwe:400", "cwe:401"}, Standards: []string{"CWE-400", "CWE-401"}},
 
 	// nodejs_conventions (Phase 1: 7 enterprise-grade rules for production Node.js)
 	// Streams (4 rules)

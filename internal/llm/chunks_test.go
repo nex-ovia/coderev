@@ -3,7 +3,7 @@ package llm
 import (
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 func TestChunkByFile_withHunks(t *testing.T) {

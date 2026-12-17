@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/tools"
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/tools"
 )
 
 type Adapter struct {

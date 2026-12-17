@@ -5,7 +5,7 @@ import (
 
 	sitter "github.com/smacker/go-tree-sitter"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // lineScanner provides line-based access to source code.
@@ -20,8 +20,8 @@ type fileWalker struct {
 	file                string
 	lang                analysis.Language
 	stds                analysis.Standards
-	matcher             *PatternMatcher  // TOML rule matcher (Phase A)
-	isMain              bool             // Go package main — stdout output is legitimate, not a logging bypass
+	matcher             *PatternMatcher // TOML rule matcher (Phase A)
+	isMain              bool            // Go package main — stdout output is legitimate, not a logging bypass
 	findings            []analysis.Finding
 	scanner             *lineScanner
 	fileHasSetHook      bool // Rust: tracks if panic::set_hook found in main.rs
@@ -76,15 +76,15 @@ func (w *fileWalker) walkNode(node *sitter.Node, depth int, parentFn *functionSc
 
 // functionScope accumulates metrics as we walk inside a function.
 type functionScope struct {
-	name        string
-	startLine   int
-	endLine     int
-	cyclomatic  int
-	cognitive   int
-	maxNesting  int
-	params      int
-	returns     int      // count of return statements
-	paramNames  []string // raw parameter name strings for boolean flag check
+	name       string
+	startLine  int
+	endLine    int
+	cyclomatic int
+	cognitive  int
+	maxNesting int
+	params     int
+	returns    int      // count of return statements
+	paramNames []string // raw parameter name strings for boolean flag check
 }
 
 func (w *fileWalker) checkFunction(fnNode *sitter.Node) {

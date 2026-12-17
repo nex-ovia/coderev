@@ -3,8 +3,8 @@ package treesitter
 import (
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/config"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/config"
 )
 
 func TestNewPatternMatcher(t *testing.T) {
@@ -86,10 +86,10 @@ func TestLoadRuleValidation(t *testing.T) {
 
 func TestIsLanguageSupported(t *testing.T) {
 	tests := []struct {
-		name       string
-		languages  []string
-		lang       analysis.Language
-		supported  bool
+		name      string
+		languages []string
+		lang      analysis.Language
+		supported bool
 	}{
 		{"empty list supports all", []string{}, analysis.LangTypeScript, true},
 		{"typescript", []string{"typescript"}, analysis.LangTypeScript, true},
@@ -292,9 +292,9 @@ func TestImportPositive(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "security.unsafe_import",
-		Severity: "blocker",
-		Pillar:   "security",
+		ID:        "security.unsafe_import",
+		Severity:  "blocker",
+		Pillar:    "security",
 		Languages: []string{"go", "python"},
 		Patterns: []Pattern{
 			{
@@ -351,9 +351,9 @@ func TestVariableAssignmentPositive(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "security.hardcoded_secret",
-		Severity: "blocker",
-		Pillar:   "security",
+		ID:        "security.hardcoded_secret",
+		Severity:  "blocker",
+		Pillar:    "security",
 		Languages: []string{"javascript", "typescript"},
 		Patterns: []Pattern{
 			{
@@ -404,9 +404,9 @@ func TestFunctionDefPositive(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "complexity.too_many_params",
-		Severity: "major",
-		Pillar:   "complexity",
+		ID:        "complexity.too_many_params",
+		Severity:  "major",
+		Pillar:    "complexity",
 		Languages: []string{"typescript", "javascript"},
 		Patterns: []Pattern{
 			{
@@ -461,9 +461,9 @@ func TestLoopContainsPositive(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "performance.allocation_in_loop",
-		Severity: "major",
-		Pillar:   "performance",
+		ID:        "performance.allocation_in_loop",
+		Severity:  "major",
+		Pillar:    "performance",
 		Languages: []string{"go"},
 		Patterns: []Pattern{
 			{
@@ -558,9 +558,9 @@ func TestMultiLinePositive(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "stability.exception_handling",
-		Severity: "blocker",
-		Pillar:   "stability",
+		ID:        "stability.exception_handling",
+		Severity:  "blocker",
+		Pillar:    "stability",
 		Languages: []string{"javascript"},
 		Patterns: []Pattern{
 			{
@@ -652,9 +652,9 @@ func TestNegativePositive(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "reliability.timeout_missing",
-		Severity: "blocker",
-		Pillar:   "reliability",
+		ID:        "reliability.timeout_missing",
+		Severity:  "blocker",
+		Pillar:    "reliability",
 		Languages: []string{"go"},
 		Patterns: []Pattern{
 			{
@@ -822,10 +822,10 @@ func TestSemanticGoNilDereferencePositive(t *testing.T) {
 		Languages: []string{"go"},
 		Patterns: []Pattern{
 			{
-				Type:      "semantic",
-				Semantic:  "nil_pointer_dereference",
-				Language:  "go",
-				Message:   "Potential nil pointer dereference",
+				Type:     "semantic",
+				Semantic: "nil_pointer_dereference",
+				Language: "go",
+				Message:  "Potential nil pointer dereference",
 			},
 		},
 	}
@@ -847,9 +847,9 @@ func TestSemanticGoNilDereferenceNegative(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "type_safety.nil_dereference",
-		Severity: "blocker",
-		Pillar:   "type_safety",
+		ID:        "type_safety.nil_dereference",
+		Severity:  "blocker",
+		Pillar:    "type_safety",
 		Languages: []string{"go"},
 		Patterns: []Pattern{
 			{
@@ -914,9 +914,9 @@ func TestSemanticPythonResourceLeakNegative(t *testing.T) {
 	pm, _ := NewPatternMatcher()
 
 	rule := &Rule{
-		ID:       "reliability.resource_leak",
-		Severity: "major",
-		Pillar:   "reliability",
+		ID:        "reliability.resource_leak",
+		Severity:  "major",
+		Pillar:    "reliability",
 		Languages: []string{"python"},
 		Patterns: []Pattern{
 			{

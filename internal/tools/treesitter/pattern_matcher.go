@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/BurntSushi/toml"
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // PatternMatcher loads TOML rule definitions and applies them to source code.
@@ -17,9 +17,9 @@ type PatternMatcher struct {
 }
 
 type Rule struct {
-	ID          string    // unique rule identifier
-	Severity    string    // blocker, major, advisory
-	Pillar      string    // security, complexity, etc.
+	ID          string // unique rule identifier
+	Severity    string // blocker, major, advisory
+	Pillar      string // security, complexity, etc.
 	Description string
 	Remediation string
 	CWE         string
@@ -29,22 +29,22 @@ type Rule struct {
 }
 
 type Pattern struct {
-	Type              string   // string_match, method_call, loop_contains, multi_line, negative, metric, semantic
-	Pattern           string   // regex or literal pattern
-	Exclude           []string
-	Confidence        string
-	Message           string
+	Type       string // string_match, method_call, loop_contains, multi_line, negative, metric, semantic
+	Pattern    string // regex or literal pattern
+	Exclude    []string
+	Confidence string
+	Message    string
 	// Complex patterns
-	Inside            string   // loop_contains: "for", "while", "foreach"
-	Contains          []string // loop_contains: keywords to find inside loop
-	Lines             int      // multi_line: lookahead count
-	PatternSequence   []string // multi_line: []string regexes in sequence
-	FunctionCalls     []string // negative: methods to detect (e.g., "db.Query")
-	Missing           string   // negative: pattern that should be present
-	Metric            string   // metric: cyclomatic_complexity, coupling, fan_in, fan_out
-	ThresholdGt       int      // metric: threshold greater than
-	Semantic          string   // semantic: nil_pointer_dereference, unchecked_cast, resource_leak
-	Language          string   // semantic: go, rust, python
+	Inside          string   // loop_contains: "for", "while", "foreach"
+	Contains        []string // loop_contains: keywords to find inside loop
+	Lines           int      // multi_line: lookahead count
+	PatternSequence []string // multi_line: []string regexes in sequence
+	FunctionCalls   []string // negative: methods to detect (e.g., "db.Query")
+	Missing         string   // negative: pattern that should be present
+	Metric          string   // metric: cyclomatic_complexity, coupling, fan_in, fan_out
+	ThresholdGt     int      // metric: threshold greater than
+	Semantic        string   // semantic: nil_pointer_dereference, unchecked_cast, resource_leak
+	Language        string   // semantic: go, rust, python
 }
 
 type PatternFinding struct {
@@ -175,7 +175,7 @@ type ruleMatchParams struct {
 
 func (pm *PatternMatcher) matchRule(r ruleMatchParams) []PatternFinding {
 	var out []PatternFinding
-		for _, pattern := range r.rule.Patterns {
+	for _, pattern := range r.rule.Patterns {
 		for lineNum, line := range r.lines {
 			if pm.matchPatternType(matchCtx{pattern: &pattern, line: line, lines: r.lines, lineNum: lineNum}) {
 				out = append(out, PatternFinding{
@@ -198,16 +198,16 @@ type matchCtx struct {
 type patternMatcherFunc func(*PatternMatcher, matchCtx) bool
 
 var patternMatchers = map[string]patternMatcherFunc{
-	"string_match":       func(pm *PatternMatcher, c matchCtx) bool { return pm.matchStringMatch(c.pattern, c.line) },
-	"method_call":        func(pm *PatternMatcher, c matchCtx) bool { return pm.matchMethodCall(c.pattern, c.line) },
-	"import":             func(pm *PatternMatcher, c matchCtx) bool { return pm.matchImport(c.pattern, c.line) },
+	"string_match":        func(pm *PatternMatcher, c matchCtx) bool { return pm.matchStringMatch(c.pattern, c.line) },
+	"method_call":         func(pm *PatternMatcher, c matchCtx) bool { return pm.matchMethodCall(c.pattern, c.line) },
+	"import":              func(pm *PatternMatcher, c matchCtx) bool { return pm.matchImport(c.pattern, c.line) },
 	"variable_assignment": func(pm *PatternMatcher, c matchCtx) bool { return pm.matchVariableAssignment(c.pattern, c.line) },
-	"function_def":       func(pm *PatternMatcher, c matchCtx) bool { return pm.matchFunctionDef(c.pattern, c.line) },
-	"loop_contains":      func(pm *PatternMatcher, c matchCtx) bool { return pm.matchLoopContains(c.pattern, c.lines, c.lineNum) },
-	"multi_line":         func(pm *PatternMatcher, c matchCtx) bool { return pm.matchMultiLine(c.pattern, c.lines, c.lineNum) },
-	"negative":           func(pm *PatternMatcher, c matchCtx) bool { return pm.matchNegative(c.pattern, c.lines, c.lineNum) },
-	"metric":             func(pm *PatternMatcher, c matchCtx) bool { return pm.matchMetric(c.pattern, c.lines, c.lineNum) },
-	"semantic":           func(pm *PatternMatcher, c matchCtx) bool { return pm.matchSemantic(c.pattern, c.lines, c.lineNum) },
+	"function_def":        func(pm *PatternMatcher, c matchCtx) bool { return pm.matchFunctionDef(c.pattern, c.line) },
+	"loop_contains":       func(pm *PatternMatcher, c matchCtx) bool { return pm.matchLoopContains(c.pattern, c.lines, c.lineNum) },
+	"multi_line":          func(pm *PatternMatcher, c matchCtx) bool { return pm.matchMultiLine(c.pattern, c.lines, c.lineNum) },
+	"negative":            func(pm *PatternMatcher, c matchCtx) bool { return pm.matchNegative(c.pattern, c.lines, c.lineNum) },
+	"metric":              func(pm *PatternMatcher, c matchCtx) bool { return pm.matchMetric(c.pattern, c.lines, c.lineNum) },
+	"semantic":            func(pm *PatternMatcher, c matchCtx) bool { return pm.matchSemantic(c.pattern, c.lines, c.lineNum) },
 }
 
 func (pm *PatternMatcher) matchPatternType(arg matchCtx) bool {
@@ -594,9 +594,9 @@ type semanticCtx struct {
 }
 
 var semanticDetectors = map[string]func(*PatternMatcher, semanticCtx) bool{
-	"go_nil_pointer_dereference":  func(pm *PatternMatcher, c semanticCtx) bool { return pm.detectGoNilDereference(c.lines, c.lineNum) },
-	"rust_unchecked_cast":         func(pm *PatternMatcher, c semanticCtx) bool { return pm.detectRustUncheckedCast(c.lines[c.lineNum]) },
-	"python_resource_leak":        func(pm *PatternMatcher, c semanticCtx) bool { return pm.detectPythonResourceLeak(c.lines, c.lineNum) },
+	"go_nil_pointer_dereference": func(pm *PatternMatcher, c semanticCtx) bool { return pm.detectGoNilDereference(c.lines, c.lineNum) },
+	"rust_unchecked_cast":        func(pm *PatternMatcher, c semanticCtx) bool { return pm.detectRustUncheckedCast(c.lines[c.lineNum]) },
+	"python_resource_leak":       func(pm *PatternMatcher, c semanticCtx) bool { return pm.detectPythonResourceLeak(c.lines, c.lineNum) },
 }
 
 // matchSemantic detects language-specific heuristics (nil dereference, unchecked cast, resource leak).

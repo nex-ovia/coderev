@@ -3,7 +3,7 @@
 # Dependencies (gitleaks, semgrep, madge) are installed by the binary itself.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/srivastava-ami/coderev/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/nex-ovia/coderev/main/scripts/install.sh | bash
 #   bash scripts/install.sh [--prefix /usr/local] [--no-deps]
 #
 # Flags:
@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-REPO="srivastava-ami/coderev"
+REPO="nex-ovia/coderev"
 BIN="coderev"
 DEFAULT_PREFIX="${HOME}/.local"
 SKIP_DEPS=false

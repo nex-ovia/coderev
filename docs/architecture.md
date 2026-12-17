@@ -248,7 +248,7 @@ coderev posts an inline comment on every blocker and major finding that falls wi
     BASE_REF: ${{ github.base_ref }}
   run: |
     docker run --rm -v "$GITHUB_WORKSPACE:/src" -e GH_TOKEN \
-      ghcr.io/srivastava-ami/coderev:latest \
+      ghcr.io/nex-ovia/coderev:latest \
       --diff "origin/${BASE_REF}" --annotate-pr \
       --repo "${PR_REPO}" --pr "${PR_NUMBER}" /src
 ```

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/architecture"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/architecture"
 )
 
 func TestGenerateHTMLReportValid(t *testing.T) {

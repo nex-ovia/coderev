@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // GenerateSARIF writes a SARIF 2.1.0 report to outputPath.
@@ -21,9 +21,9 @@ func GenerateSARIF(r Report, outputPath, repoURI string, cfg analysis.SARIFConfi
 }
 
 type sarifLog struct {
-	Schema  string      `json:"$schema"`
-	Version string      `json:"version"`
-	Runs    []sarifRun  `json:"runs"`
+	Schema  string     `json:"$schema"`
+	Version string     `json:"version"`
+	Runs    []sarifRun `json:"runs"`
 }
 
 type sarifRun struct {

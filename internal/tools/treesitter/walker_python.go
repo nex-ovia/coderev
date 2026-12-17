@@ -3,7 +3,7 @@ package treesitter
 import (
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 func (w *fileWalker) checkPythonPrint(line string, lineNum int) {

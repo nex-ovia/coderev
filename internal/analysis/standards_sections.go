@@ -214,20 +214,20 @@ type PerformanceAsyncStd struct {
 // ── Python Conventions ─────────────────────────────────────────────────────────
 
 type PythonConventionsStd struct {
-	Severity          string               `toml:"severity"`
-	TypeSafety        PythonTypeSafetyStd  `toml:"type_safety"`
-	AsyncPatterns     PythonAsyncStd       `toml:"async_patterns"`
-	ExceptionHandling PythonExceptionStd   `toml:"exception_handling"`
-	Imports           PythonImportsStd     `toml:"imports"`
-	MemoryResources   PythonMemoryStd      `toml:"memory_resources"`
+	Severity          string              `toml:"severity"`
+	TypeSafety        PythonTypeSafetyStd `toml:"type_safety"`
+	AsyncPatterns     PythonAsyncStd      `toml:"async_patterns"`
+	ExceptionHandling PythonExceptionStd  `toml:"exception_handling"`
+	Imports           PythonImportsStd    `toml:"imports"`
+	MemoryResources   PythonMemoryStd     `toml:"memory_resources"`
 }
 
 type PythonTypeSafetyStd struct {
-	TypeHintsMissing    RuleEntryStd `toml:"type_hints_missing"`
-	NoneCoercion        RuleEntryStd `toml:"none_coercion"`
-	DynamicAttribute    RuleEntryStd `toml:"dynamic_attribute"`
-	TypeInconsistency   RuleEntryStd `toml:"type_inconsistency"`
-	DuckTypingUnsafe    RuleEntryStd `toml:"duck_typing_unsafe"`
+	TypeHintsMissing  RuleEntryStd `toml:"type_hints_missing"`
+	NoneCoercion      RuleEntryStd `toml:"none_coercion"`
+	DynamicAttribute  RuleEntryStd `toml:"dynamic_attribute"`
+	TypeInconsistency RuleEntryStd `toml:"type_inconsistency"`
+	DuckTypingUnsafe  RuleEntryStd `toml:"duck_typing_unsafe"`
 }
 
 type PythonAsyncStd struct {
@@ -238,10 +238,10 @@ type PythonAsyncStd struct {
 }
 
 type PythonExceptionStd struct {
-	BareExcept           RuleEntryStd `toml:"bare_except"`
-	ExceptionSwallowing  RuleEntryStd `toml:"exception_swallowing"`
-	ExceptionChaining    RuleEntryStd `toml:"exception_chaining"`
-	FinallySideEffects   RuleEntryStd `toml:"finally_side_effects"`
+	BareExcept          RuleEntryStd `toml:"bare_except"`
+	ExceptionSwallowing RuleEntryStd `toml:"exception_swallowing"`
+	ExceptionChaining   RuleEntryStd `toml:"exception_chaining"`
+	FinallySideEffects  RuleEntryStd `toml:"finally_side_effects"`
 }
 
 type PythonImportsStd struct {
@@ -264,11 +264,11 @@ type RuleEntryStd struct {
 // ── JavaScript/TypeScript Conventions ──────────────────────────────────────
 
 type JavaScriptConventionsStd struct {
-	Severity       string                  `toml:"severity"`
-	TypeSafety    JSTypeSafetyStd         `toml:"type_safety"`
-	PromisesAsync JSPromisesAsyncStd      `toml:"promises_async"`
-	Modules       JSModulesStd            `toml:"modules"`
-	DataFlow      JSDataFlowStd           `toml:"data_flow"`
+	Severity      string             `toml:"severity"`
+	TypeSafety    JSTypeSafetyStd    `toml:"type_safety"`
+	PromisesAsync JSPromisesAsyncStd `toml:"promises_async"`
+	Modules       JSModulesStd       `toml:"modules"`
+	DataFlow      JSDataFlowStd      `toml:"data_flow"`
 }
 
 // TypeSafety category: 5 rules
@@ -315,32 +315,32 @@ type JSRuleStd struct {
 type RustConventionsStd struct {
 	Severity string `toml:"severity"`
 	// Memory Safety (5 rules)
-	UnsafeBlockJustif    RustUnsafeBlockJustifStd    `toml:"unsafe_block_justification"`
-	PanicInLibrary       RustPanicInLibraryStd       `toml:"panic_in_library"`
-	UnwrapInLibrary      RustUnwrapInLibraryStd      `toml:"unwrap_in_library"`
-	UnboundedLifetime    RustUnboundedLifetimeStd    `toml:"unbounded_lifetime"`
-	MutableStatic        RustMutableStaticStd        `toml:"mutable_static"`
+	UnsafeBlockJustif RustUnsafeBlockJustifStd `toml:"unsafe_block_justification"`
+	PanicInLibrary    RustPanicInLibraryStd    `toml:"panic_in_library"`
+	UnwrapInLibrary   RustUnwrapInLibraryStd   `toml:"unwrap_in_library"`
+	UnboundedLifetime RustUnboundedLifetimeStd `toml:"unbounded_lifetime"`
+	MutableStatic     RustMutableStaticStd     `toml:"mutable_static"`
 	// Error Handling (4 rules)
-	ErrorPropagation     RustErrorPropagationStd     `toml:"error_propagation"`
-	ResultDiscard        RustResultDiscardStd        `toml:"result_discard"`
-	PanicHookMissing     RustPanicHookMissingStd     `toml:"panic_hook_missing"`
-	CustomErrorImpl       RustCustomErrorImplStd      `toml:"custom_error_impl"`
+	ErrorPropagation RustErrorPropagationStd `toml:"error_propagation"`
+	ResultDiscard    RustResultDiscardStd    `toml:"result_discard"`
+	PanicHookMissing RustPanicHookMissingStd `toml:"panic_hook_missing"`
+	CustomErrorImpl  RustCustomErrorImplStd  `toml:"custom_error_impl"`
 	// Patterns (4 rules)
-	CloneHeavy           RustCloneHeavyStd           `toml:"clone_heavy"`
-	ExpensiveOpLoop      RustExpensiveOpLoopStd      `toml:"expensive_operation_loop"`
-	IterCollectChain     RustIterCollectChainStd     `toml:"iter_collect_chain"`
-	AsyncCancelSafety    RustAsyncCancelSafetyStd    `toml:"async_cancel_safety"`
+	CloneHeavy        RustCloneHeavyStd        `toml:"clone_heavy"`
+	ExpensiveOpLoop   RustExpensiveOpLoopStd   `toml:"expensive_operation_loop"`
+	IterCollectChain  RustIterCollectChainStd  `toml:"iter_collect_chain"`
+	AsyncCancelSafety RustAsyncCancelSafetyStd `toml:"async_cancel_safety"`
 	// Borrowing (2 rules)
-	BorrowedRefLifetime  RustBorrowedRefLifetimeStd  `toml:"borrowed_reference_lifetime"`
-	MutableBorrowScope   RustMutableBorrowScopeStd   `toml:"mutable_borrow_scope"`
+	BorrowedRefLifetime RustBorrowedRefLifetimeStd `toml:"borrowed_reference_lifetime"`
+	MutableBorrowScope  RustMutableBorrowScopeStd  `toml:"mutable_borrow_scope"`
 }
 
 type RustUnsafeBlockJustifStd struct {
-	Rule              string `toml:"rule"`
-	Severity          string `toml:"severity"`
-	RequireComment    bool   `toml:"require_comment"`
-	CommentKeywords   []string `toml:"comment_keywords"`
-	Remediation       string `toml:"remediation"`
+	Rule            string   `toml:"rule"`
+	Severity        string   `toml:"severity"`
+	RequireComment  bool     `toml:"require_comment"`
+	CommentKeywords []string `toml:"comment_keywords"`
+	Remediation     string   `toml:"remediation"`
 }
 
 type RustMutableStaticStd struct {
@@ -392,17 +392,17 @@ type RustResultDiscardStd struct {
 }
 
 type RustCloneHeavyStd struct {
-	Rule            string `toml:"rule"`
-	Severity        string `toml:"severity"`
-	CloneThreshold  int    `toml:"clone_threshold"`
-	Remediation     string `toml:"remediation"`
+	Rule           string `toml:"rule"`
+	Severity       string `toml:"severity"`
+	CloneThreshold int    `toml:"clone_threshold"`
+	Remediation    string `toml:"remediation"`
 }
 
 type RustExpensiveOpLoopStd struct {
-	Rule        string   `toml:"rule"`
-	Severity    string   `toml:"severity"`
+	Rule         string   `toml:"rule"`
+	Severity     string   `toml:"severity"`
 	ExpensiveOps []string `toml:"expensive_ops"`
-	Remediation string   `toml:"remediation"`
+	Remediation  string   `toml:"remediation"`
 }
 
 type RustIterCollectChainStd struct {
@@ -466,16 +466,16 @@ type NodeJsStreamsStd struct {
 }
 
 type NodeJsEventEmittersStd struct {
-	EventListenerLeak    RuleEntryStd `toml:"event_listener_leak"`
-	OnceVsOn             RuleEntryStd `toml:"once_vs_on"`
-	ErrorEventUnhandled  RuleEntryStd `toml:"error_event_unhandled"`
+	EventListenerLeak   RuleEntryStd `toml:"event_listener_leak"`
+	OnceVsOn            RuleEntryStd `toml:"once_vs_on"`
+	ErrorEventUnhandled RuleEntryStd `toml:"error_event_unhandled"`
 }
 
 type NodeJsAsyncPatternsStd struct {
-	CallbackHell              RuleEntryStd `toml:"callback_hell"`
-	PromiseSwallowing         RuleEntryStd `toml:"promise_swallowing"`
-	AsyncIteratorIncomplete   RuleEntryStd `toml:"async_iterator_incomplete"`
-	ConcurrentOperationsMax   RuleEntryStd `toml:"concurrent_operations_unbounded"`
+	CallbackHell            RuleEntryStd `toml:"callback_hell"`
+	PromiseSwallowing       RuleEntryStd `toml:"promise_swallowing"`
+	AsyncIteratorIncomplete RuleEntryStd `toml:"async_iterator_incomplete"`
+	ConcurrentOperationsMax RuleEntryStd `toml:"concurrent_operations_unbounded"`
 }
 
 type NodeJsPerformanceStd struct {

@@ -4,15 +4,15 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/quality"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/quality"
 )
 
 type GateOutput struct {
-	Summary  GateSummary              `json:"summary"`
-	Findings []analysis.Finding       `json:"findings"`
+	Summary  GateSummary               `json:"summary"`
+	Findings []analysis.Finding        `json:"findings"`
 	Warnings []analysis.AdapterWarning `json:"warnings,omitempty"`
-	Gate     quality.GateResult       `json:"gate"`
+	Gate     quality.GateResult        `json:"gate"`
 }
 
 type GateSummary struct {
@@ -38,7 +38,7 @@ func WriteJSON(result analysis.RunResult, w io.Writer, gateResult quality.GateRe
 		},
 		Findings: result.Findings,
 		Warnings: result.Warnings,
-		Gate:    gateResult,
+		Gate:     gateResult,
 	}
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")

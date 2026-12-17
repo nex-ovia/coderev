@@ -3,7 +3,7 @@ package treesitter
 import (
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // These tests cover the native port of the destructuring-default form of the

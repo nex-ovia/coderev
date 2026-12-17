@@ -3,7 +3,7 @@ package treesitter
 import (
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // Test Stream rules (4 tests)

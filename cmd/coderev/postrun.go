@@ -5,7 +5,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // Constants for coderev paths and file permissions.

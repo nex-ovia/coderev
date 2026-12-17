@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 func TestCLIProvider_Echo(t *testing.T) {

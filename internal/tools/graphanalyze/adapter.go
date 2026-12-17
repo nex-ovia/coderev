@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/graph"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/graph"
 )
 
 type Adapter struct {

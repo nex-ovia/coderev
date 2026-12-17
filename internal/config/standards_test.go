@@ -120,4 +120,3 @@ func TestLoadInvalidTOML(t *testing.T) {
 		t.Error("expected error for invalid TOML, got nil")
 	}
 }
-

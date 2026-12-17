@@ -8,7 +8,7 @@ package depcve
 import (
 	"context"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 const adapterName = "depcve"

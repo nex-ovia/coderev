@@ -7,9 +7,9 @@ Releases are triggered by pushing a `v*` tag (e.g. `v1.2.3`). The `release.yml` 
 1. Runs `make dist` — cross-compiles for darwin/linux/windows × amd64/arm64
 2. Creates a GitHub Release with all binaries attached
 3. Updates `Formula/coderev.rb` — replaces placeholder `SHA256_*` values with real ones
-4. The Homebrew tap `srivastava-ami/coderev` picks up the updated formula automatically via GitHub's formula tracking
+4. The release workflow pushes the updated formula to the `nex-ovia/homebrew-tap` tap (`Formula/coderev.rb`).
 
-Docker images are published to `ghcr.io/srivastava-ami/coderev` on tag push via a separate `docker-publish.yml` workflow.
+Docker images are published to `ghcr.io/nex-ovia/coderev` on tag push via a separate `docker-publish.yml` workflow.
 
 ---
 
@@ -31,13 +31,13 @@ git push origin "${VERSION}"
 
 Then:
 
-1. Open https://github.com/srivastava-ami/coderev/actions — verify `release.yml` completes (≈2 min)
-2. Open https://github.com/srivastava-ami/coderev/releases — confirm binaries are attached
-3. Open https://github.com/srivastava-ami/coderev/blob/main/Formula/coderev.rb — confirm SHAs are updated
-4. Open https://github.com/srivastava-ami/srivastava-ami-homebrew-tap (or similar) — confirm formula is synced
+1. Open https://github.com/nex-ovia/coderev/actions — verify `release.yml` completes (≈2 min)
+2. Open https://github.com/nex-ovia/coderev/releases — confirm binaries are attached
+3. Open https://github.com/nex-ovia/coderev/blob/main/Formula/coderev.rb — confirm SHAs are updated
+4. Open https://github.com/nex-ovia/homebrew-tap and confirm `Formula/coderev.rb` has the new version
 5. Test the install:
    ```bash
-   brew tap srivastava-ami/coderev
+   brew tap nex-ovia/tap
    brew upgrade coderev
    coderev --version   # should show v1.2.3
    ```
@@ -64,7 +64,7 @@ Then:
 
 - Built by `.github/workflows/docker-publish.yml`
 - Builds multi-arch images (`linux/amd64`, `linux/arm64`)
-- Published under `ghcr.io/srivastava-ami/coderev`
+- Published under `ghcr.io/nex-ovia/coderev`
 - Tagged `latest` and with the git tag
 
 ### `make install`
@@ -81,7 +81,7 @@ Then:
 - [ ] `git tag` pushed (must be `v*` pattern)
 - [ ] GitHub Actions token (`GITHUB_TOKEN`) with write access to releases
 - [ ] Docker credentials for `ghcr.io` (if publishing Docker image)
-- [ ] Homebrew tap repo exists at `https://github.com/srivastava-ami/homebrew-coderev` (or equivalent)
+- [ ] Homebrew tap repo exists at `https://github.com/nex-ovia/homebrew-tap`
 - [ ] `coderev .` passes with 0 blockers
 
 ---

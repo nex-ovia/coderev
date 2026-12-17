@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // defaultStds returns standards with all thresholds at professional-services defaults.
@@ -46,10 +46,10 @@ func findingsForTerraform(t *testing.T, src string) []analysis.Finding {
 
 	// Create a minimal walker for Terraform pattern checks (no tree-sitter AST parsing)
 	w := &fileWalker{
-		src:   []byte(src),
-		file:  "test.tf",
-		lang:  analysis.LangTerraform,
-		stds:  stds,
+		src:      []byte(src),
+		file:     "test.tf",
+		lang:     analysis.LangTerraform,
+		stds:     stds,
 		findings: []analysis.Finding{},
 	}
 	// Run Terraform-specific checks directly

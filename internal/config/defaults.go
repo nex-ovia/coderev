@@ -4,7 +4,7 @@ import (
 	"embed"
 	"sort"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 //go:embed defaults/*.toml

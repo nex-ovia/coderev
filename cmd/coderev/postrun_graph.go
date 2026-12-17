@@ -6,10 +6,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/config"
-	"github.com/srivastava-ami/coderev/internal/graph"
-	"github.com/srivastava-ami/coderev/internal/llm"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/config"
+	"github.com/nex-ovia/coderev/internal/graph"
+	"github.com/nex-ovia/coderev/internal/llm"
 )
 
 // buildGraphInline always rebuilds the code graph and returns the output dir.

@@ -3,7 +3,7 @@ package treesitter
 import (
 	"strings"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // Node.js convention checkers covering streams, event emitters, async patterns, and performance.

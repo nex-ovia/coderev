@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 func TestParseDiff_basic(t *testing.T) {
@@ -65,7 +65,7 @@ func TestGraphNeighborhood_invalid(t *testing.T) {
 func TestAssemblePrompt_contains_sections(t *testing.T) {
 	ctx := ReviewContext{
 		BaseRef: "main",
-		Hunks: []DiffHunk{{File: "foo.go", Header: "@@ -1 +1 @@", Content: "+x\n"}},
+		Hunks:   []DiffHunk{{File: "foo.go", Header: "@@ -1 +1 @@", Content: "+x\n"}},
 		Findings: []analysis.Finding{{
 			Rule: "complexity.cyclomatic", File: "foo.go", Line: 1, Message: "too complex",
 		}},

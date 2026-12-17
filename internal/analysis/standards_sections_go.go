@@ -4,14 +4,14 @@ package analysis
 // Enterprise-grade production Go rules covering concurrency, resources, errors, and nil safety.
 
 type GoConventionsStd struct {
-	Severity        string                    `toml:"severity"`
-	ErrorHandling   GoErrorHandlingStd        `toml:"error_handling"`
-	Concurrency     GoConcurrencyStd          `toml:"concurrency"`
-	ContextProp     GoContextPropStd          `toml:"context_propagation"`
-	Naming          GoNamingStd               `toml:"naming"`
-	InterfaceDesign GoInterfaceDesignStd      `toml:"interface_design"`
-	ResourceMgmt    GoResourceManagementStd   `toml:"resource_management"`
-	NilSafety       GoNilSafetyStd            `toml:"nil_safety"`
+	Severity        string                  `toml:"severity"`
+	ErrorHandling   GoErrorHandlingStd      `toml:"error_handling"`
+	Concurrency     GoConcurrencyStd        `toml:"concurrency"`
+	ContextProp     GoContextPropStd        `toml:"context_propagation"`
+	Naming          GoNamingStd             `toml:"naming"`
+	InterfaceDesign GoInterfaceDesignStd    `toml:"interface_design"`
+	ResourceMgmt    GoResourceManagementStd `toml:"resource_management"`
+	NilSafety       GoNilSafetyStd          `toml:"nil_safety"`
 }
 
 // GoErrorHandlingStd enforces error wrapping and checked error handling patterns.

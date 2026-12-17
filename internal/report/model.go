@@ -5,9 +5,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/architecture"
-	"github.com/srivastava-ami/coderev/internal/baseline"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/architecture"
+	"github.com/nex-ovia/coderev/internal/baseline"
 )
 
 // Report is the complete data model serialised into the HTML report.

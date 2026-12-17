@@ -3,15 +3,15 @@ package imports
 import (
 	"sort"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/analysis"
 )
 
 // Node is a single vertex in the import graph. For TS/JS every source file is a
 // node; for Go each file is still a node but edges are drawn at package (dir)
 // granularity, so an import of package B links to every file in B.
 type Node struct {
-	ID       string            // canonical (cleaned) file path — the graph key
-	Path     string            // original path as supplied by the runner
+	ID       string // canonical (cleaned) file path — the graph key
+	Path     string // original path as supplied by the runner
 	Language analysis.Language
 }
 
@@ -20,8 +20,8 @@ type Node struct {
 // finding/severity concerns so later consumers — notably the v1.3.0 code
 // graph — can build on the same structure rather than re-parsing imports.
 type Graph struct {
-	Nodes map[string]*Node            // node ID to its node
-	Edges map[string]map[string]bool  // node ID to its set of imported node IDs
+	Nodes map[string]*Node           // node ID to its node
+	Edges map[string]map[string]bool // node ID to its set of imported node IDs
 }
 
 // NewGraph returns an empty graph ready for AddNode/AddEdge.

@@ -12,8 +12,8 @@ const (
 
 // Finding is one violation of a standard rule.
 type Finding struct {
-	Rule        string   // e.g. "complexity.cyclomatic"
-	Pillar      string   // e.g. "complexity"
+	Rule        string // e.g. "complexity.cyclomatic"
+	Pillar      string // e.g. "complexity"
 	Severity    Severity
 	File        string
 	Line        int
@@ -30,13 +30,13 @@ type Finding struct {
 type Language string
 
 const (
-	LangTypeScript  Language = "typescript"
-	LangJavaScript  Language = "javascript"
-	LangGo          Language = "go"
-	LangPython      Language = "python"
-	LangRust        Language = "rust"
-	LangTerraform   Language = "terraform"
-	LangUnknown     Language = "unknown"
+	LangTypeScript Language = "typescript"
+	LangJavaScript Language = "javascript"
+	LangGo         Language = "go"
+	LangPython     Language = "python"
+	LangRust       Language = "rust"
+	LangTerraform  Language = "terraform"
+	LangUnknown    Language = "unknown"
 )
 
 // FileInfo carries per-file metadata collected during the walk.

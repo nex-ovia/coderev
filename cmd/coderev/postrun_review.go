@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/srivastava-ami/coderev/internal/analysis"
-	"github.com/srivastava-ami/coderev/internal/llm"
-	"github.com/srivastava-ami/coderev/internal/report"
+	"github.com/nex-ovia/coderev/internal/analysis"
+	"github.com/nex-ovia/coderev/internal/llm"
+	"github.com/nex-ovia/coderev/internal/report"
 )
 
 type llmReviewReq struct {
