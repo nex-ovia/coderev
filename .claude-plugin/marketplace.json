@@ -1,0 +1,11 @@
+{
+  "name": "coderev",
+  "owner": { "name": "nex-ovia" },
+  "plugins": [
+    {
+      "name": "coderev",
+      "source": "./",
+      "description": "PR review with coderev: graph, static rules and an LLM pass, every finding verified by running the code, posted only after you approve a local preview."
+    }
+  ]
+}
