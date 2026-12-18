@@ -1,6 +1,9 @@
 {
   "name": "coderev",
-  "owner": { "name": "nex-ovia" },
+  "description": "coderev: PR review that verifies every finding before you post.",
+  "owner": {
+    "name": "nex-ovia"
+  },
   "plugins": [
     {
       "name": "coderev",
