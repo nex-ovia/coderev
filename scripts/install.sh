@@ -4,11 +4,15 @@
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/nex-ovia/coderev/main/scripts/install.sh | bash
-#   bash scripts/install.sh [--prefix /usr/local] [--no-deps]
+#   bash scripts/install.sh [--prefix /usr/local] [--version v0.30.5] [--no-deps]
 #
 # Flags:
-#   --prefix <dir>   install coderev under <dir>/bin  (default: ~/.local)
-#   --no-deps        skip installing scanner dependencies
+#   --prefix <dir>    install coderev under <dir>/bin  (default: ~/.local)
+#   --version <tag>   install release <tag> instead of the latest  (env: CODEREV_VERSION)
+#   --no-deps         skip installing scanner dependencies
+#
+# Env:
+#   CODEREV_FETCH     replacement download command, called as: $CODEREV_FETCH <url> <outfile>
 
 set -euo pipefail
 
@@ -17,15 +21,18 @@ BIN="coderev"
 DEFAULT_PREFIX="${HOME}/.local"
 SKIP_DEPS=false
 PREFIX=""
+VERSION=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --prefix)  PREFIX="${2:-}"; shift 2 ;;
+    --version) VERSION="${2:-}"; shift 2 ;;
     --no-deps) SKIP_DEPS=true; shift ;;
     *)         shift ;;
   esac
 done
 PREFIX="${PREFIX:-${CODEREV_PREFIX:-${DEFAULT_PREFIX}}}"
+VERSION="${VERSION:-${CODEREV_VERSION:-}}"
 DEST="${PREFIX}/bin/${BIN}"
 
 # ── detect OS / arch ─────────────────────────────────────────────────────────
@@ -43,24 +50,59 @@ if [[ "${OS}" != "linux" && "${OS}" != "darwin" ]]; then
   exit 1
 fi
 
-if command -v curl &>/dev/null; then FETCH="curl -fsSL"; else FETCH="wget -qO-"; fi
+# ── network fetch (CODEREV_FETCH overrides it, for tests) ────────────────────
+fetch() {
+  local url="$1" out="$2"
+  if [[ -n "${CODEREV_FETCH:-}" ]]; then
+    ${CODEREV_FETCH} "${url}" "${out}"   # unquoted on purpose: may be a multi-word command
+  elif command -v curl &>/dev/null; then
+    curl -fsSL "${url}" -o "${out}"
+  else
+    wget -qO "${out}" "${url}"
+  fi
+}
 
-# ── download coderev binary ───────────────────────────────────────────────────
-LATEST=$(${FETCH} "https://api.github.com/repos/${REPO}/releases/latest" \
-         | grep '"tag_name"' | head -1 | sed 's/.*"tag_name": *"\(.*\)".*/\1/')
-if [[ -z "${LATEST}" ]]; then
+sha256_of() {
+  if command -v sha256sum &>/dev/null; then
+    sha256sum "$1" | awk '{print $1}'
+  else
+    shasum -a 256 "$1" | awk '{print $1}'
+  fi
+}
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "${WORK}"' EXIT
+TMP="${WORK}/${BIN}"
+SUMS="${WORK}/SHA256SUMS"
+
+# ── resolve release tag ──────────────────────────────────────────────────────
+if [[ -n "${VERSION}" ]]; then
+  TAG="${VERSION}"
+else
+  fetch "https://api.github.com/repos/${REPO}/releases/latest" "${WORK}/release.json"
+  TAG=$(grep '"tag_name"' "${WORK}/release.json" | head -1 | sed 's/.*"tag_name": *"\(.*\)".*/\1/')
+fi
+if [[ -z "${TAG}" ]]; then
   echo "could not determine latest release — check https://github.com/${REPO}/releases" >&2
   exit 1
 fi
 
-ASSET="${BIN}-${LATEST}-${OS}-${ARCH}"
-URL="https://github.com/${REPO}/releases/download/${LATEST}/${ASSET}"
+# ── download coderev binary and verify checksum ──────────────────────────────
+ASSET="${BIN}-${TAG}-${OS}-${ARCH}"
+URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
+SUMS_URL="https://github.com/${REPO}/releases/download/${TAG}/SHA256SUMS"
 
-TMP="$(mktemp)"
-trap 'rm -f "${TMP}"' EXIT
+echo "installing coderev ${TAG} (${OS}/${ARCH}) → ${DEST}"
+fetch "${URL}" "${TMP}"
+fetch "${SUMS_URL}" "${SUMS}"
 
-echo "installing coderev ${LATEST} (${OS}/${ARCH}) → ${DEST}"
-${FETCH} "${URL}" -o "${TMP}"
+WANT="$(awk -v asset="${ASSET}" '$2 == asset {print $1; exit}' "${SUMS}")"
+GOT="$(sha256_of "${TMP}")"
+if [[ -z "${WANT}" || "${WANT}" != "${GOT}" ]]; then
+  echo "checksum mismatch for ${ASSET}" >&2
+  exit 1
+fi
+
 chmod +x "${TMP}"
 mkdir -p "$(dirname "${DEST}")"
 mv "${TMP}" "${DEST}"
