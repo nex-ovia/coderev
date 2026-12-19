@@ -23,7 +23,12 @@ make dist         # verify all platforms build
 go test ./...     # all tests pass
 coderev .         # 0 blockers — dogfood is mandatory
 
-# 2. Tag and push
+# 2. Bump the Claude Code plugin version in the release PR (dev -> main)
+#    set .claude-plugin/plugin.json "version" to the release version, without "v"
+#    CI never commits to main, so the bump must be in the PR
+bash scripts/check-plugin-version.sh v1.2.3   # must pass; release.yml runs the same check and fails otherwise
+
+# 3. Tag and push
 VERSION="v1.2.3"          # ← use next semantic version
 git tag -a "${VERSION}" -m "Release ${VERSION}"
 git push origin "${VERSION}"

@@ -150,6 +150,8 @@ coderev plugin list                    # list installed plugins
 
 Extend analysis with script-based adapters defined in manifest files.
 
+These are analysis adapters; for the Claude Code plugin see [Use with Claude Code](#use-with-claude-code).
+
 ## Setup
 
 ```bash
@@ -182,6 +184,30 @@ jobs:
             --pr "${{ github.event.pull_request.number }}" \
             /src
 ```
+
+## Use with Claude Code
+
+This repo is also a Claude Code plugin marketplace. Install it with:
+
+```bash
+/plugin marketplace add nex-ovia/coderev
+/plugin install coderev@coderev
+
+# or from a shell
+claude plugin marketplace add nex-ovia/coderev
+claude plugin install coderev@coderev
+```
+
+On session start, a hook (`hooks/hooks.json`, running `scripts/ensure-coderev.sh`) checks for a coderev binary at least as new as the version in `.claude-plugin/plugin.json`. If none is found, it runs `scripts/install.sh` to download the matching release into `$CLAUDE_PLUGIN_DATA`, verifies its SHA256, and adds the bin directory to `PATH` for the session. The hook never blocks the session.
+
+The plugin ships one skill, `coderev-review`. It runs the graph, static, and full LLM passes, verifies each finding by running code, and dedupes against open threads. It builds the GitHub review payload and a local HTML preview, and posts only when you say "post".
+
+```bash
+coderev pr payload <review.md> <diff> <commit_sha> <EVENT>
+coderev pr preview <payload.json> <diff> <owner/repo> <out.html>
+```
+
+This plugin is separate from `coderev plugin install`, which loads script-based analysis adapters; see [Distribution](docs/distribution.md).
 
 ## Using with AI agents (Claude Code, Copilot, Cursor)
 
