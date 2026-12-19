@@ -69,7 +69,7 @@ Standards are built into the binary. Run coderev . with no configuration needed.
 	root.Flags().BoolVar(&flagReview, "review", false, "send assembled prompt to configured LLM and write .coderev/review.md")
 	root.Flags().BoolVar(&flagFullReview, "full-review", false, "review every file in the code graph via LLM (graph context only, no diff required)")
 
-	root.AddCommand(cmdSetup, cmdInstallHooks, cmdInstallDeps, cmdPlugin, cmdGraph, cmdConfig, cmdAsk, newReviewCmd())
+	root.AddCommand(cmdSetup, cmdInstallHooks, cmdInstallDeps, cmdPlugin, cmdGraph, cmdConfig, cmdAsk, newReviewCmd(), cmdPR)
 
 	if err := root.Execute(); err != nil {
 		os.Exit(1)
