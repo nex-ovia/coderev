@@ -13,11 +13,20 @@ permissions:
   contents: write
 
 jobs:
+  plugin-version:
+    name: Plugin version matches tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check .claude-plugin/plugin.json
+        run: bash scripts/check-plugin-version.sh "${{ inputs.tag || github.ref_name }}"
+
   # go-tree-sitter requires CGO. Darwin binaries both built on macos-latest (arm64)
   # using clang's built-in cross-arch support (-arch x86_64 for amd64).
   # macos-13 (Intel) is retired — do not use it.
   build:
     name: Build ${{ matrix.goos }}-${{ matrix.goarch }}
+    needs: plugin-version
     strategy:
       matrix:
         include:

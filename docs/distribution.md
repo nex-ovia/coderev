@@ -8,6 +8,7 @@ This page holds the full distribution matrix, the complete CLI flag list, the fu
 |---|---|---|
 | **Homebrew tap** | Casks in `Formula/coderev.rb` — points to GitHub release assets | Automated on tag push (`release.yml`) |
 | **curl installer** | `scripts/install.sh` — fetches latest GitHub release, copies to `~/.local/bin/` | User-initiated |
+| **Claude Code plugin** | `.claude-plugin/` marketplace in this repo; SessionStart hook installs the matching binary via `scripts/install.sh` | User runs `/plugin marketplace add nex-ovia/coderev` |
 | **`make dist`** | Cross-compiles for darwin/linux × amd64/arm64 → `bin/dist/` | Developer or CI |
 | **GitHub release** | `release.yml` — tags `v*` trigger `make dist`, create release, upload binaries, update Homebrew formula | Tag push |
 | **Docker image** | `docker-publish.yml` — multi-arch (`linux/amd64`, `linux/arm64`) published to `ghcr.io` | Tag push or manual |

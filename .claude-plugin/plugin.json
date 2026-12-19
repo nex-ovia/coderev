@@ -1,0 +1,10 @@
+{
+  "name": "coderev",
+  "version": "0.31.0",
+  "description": "PR review with coderev: graph, static rules and an LLM pass, every finding verified by running the code, posted only after you approve a local preview.",
+  "author": { "name": "nex-ovia" },
+  "homepage": "https://github.com/nex-ovia/coderev",
+  "repository": "https://github.com/nex-ovia/coderev",
+  "license": "Apache-2.0",
+  "keywords": ["code-review", "pull-request", "github", "static-analysis"]
+}
